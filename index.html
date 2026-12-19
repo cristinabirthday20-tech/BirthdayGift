@@ -670,6 +670,376 @@ button {
                     yang sempurna, tapi aku berharap kamu
                     tahu bahwa keberadaanmu sangat berarti.
                     <br><br>
+                    Saat kaka merasa cape dan sering merasa sendiri ingat ada aku !!! aku tidak sempurna tapi aku akan coba sebaik mungkin agar kaka bahagia di sampingku dan selalu ada untuk kaka 🫶.
+                    <br><br>
+                    Keep smiling, beautiful.
+                    The world is lucky to have you.
+                </p>
+
+                <div class="divider"></div>
+
+                <p style="text-align:right">
+                    With warmest wishes,<br>
+                    Someone who cares ♡
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 5: WISHES -->
+<section class="page" id="page5">
+    <div class="content">
+        <div class="eyebrow">A thousand wishes for you</div>
+
+        <h1 class="script">My Wishes</h1>
+
+        <p class="description">
+            If I could wish you a thousand things,
+            these would be among the first.
+        </p>
+
+        <div class="wish-list">
+            <div class="wish">
+                <span>🌸</span>
+                Semoga kebahagiaan selalu menemukan jalan menuju hatimu.
+            </div>
+
+            <div class="wish">
+                <span>🦋</span>
+                Semoga semua impianmu perlahan menjadi nyata.
+            </div>
+
+            <div class="wish">
+                <span>🌷</span>
+                Semoga kamu selalu dikelilingi orang-orang tulus.
+            </div>
+
+            <div class="wish">
+                <span>✨</span>
+                Semoga setiap langkahmu membawa cerita indah.
+            </div>
+
+            <div class="wish">
+                <span>🤍</span>
+                Semoga kamu selalu punya alasan untuk tersenyum.
+            </div>
+        </div>
+
+        <div class="ornament">✧ ♡ ✧</div>
+    </div>
+</section>
+
+<!-- PAGE 6: SECRET -->
+<section class="page" id="page6">
+    <div class="content">
+        <div class="eyebrow">A tiny secret for you</div>
+
+        <h1 class="script">One Little Surprise</h1>
+
+        <p class="description">
+            There's one more thing waiting for you.
+            Open the little envelope below.
+        </p>
+
+        <div class="envelope" id="envelope" onclick="openSecret()">
+            <span>💌</span>
+        </div>
+
+        <p class="upload-note" id="secretHint">
+            Tap the envelope to reveal your surprise.
+        </p>
+
+        <div class="secret-message" id="secretMessage">
+            "You may not realize how special you are,
+            but I hope today reminds you that
+            you deserve every beautiful thing
+            this universe has to offer. ♡"
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 7: FINAL -->
+<section class="page" id="page7">
+    <div class="content">
+        <div class="eyebrow">Until another beautiful day</div>
+
+        <div class="final-heart">♡</div>
+
+        <h1 class="script">Once Again...</h1>
+
+        <h2 class="heading">Happy Birthday, Beautiful.</h2>
+
+        <div class="divider"></div>
+
+        <p class="description">
+            May your days be soft,
+            your heart be happy,
+            and your dreams always find their way home.
+            <br><br>
+            Never stop being the wonderful person
+            that you are.
+        </p>
+
+        <div class="ornament">🌷 ✧ 🌷</div>
+
+        <h2 class="heading" style="font-size:20px">
+            You deserve all the love. ♡
+        </h2>
+
+        <button class="btn" onclick="goTo(1)">
+            REPLAY OUR LITTLE STORY ↻
+        </button>
+
+        <p class="upload-note">A little website, a lot of wishes.</p>
+    </div>
+</section>
+
+<!-- NAVIGATION -->
+<div class="navigation">
+    <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>
+        ←
+    </button>
+
+    <span id="pageCount">01 / 07</span>
+
+    <button class="nav-btn" id="nextBtn" onclick="changePage(1)">
+        →
+    </button>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let currentPage = 1;
+const totalPages = 7;
+
+function updateNavigation() {
+    document.querySelectorAll('.page').forEach((page, index) => {
+        page.classList.toggle(
+            'active',
+            index + 1 === currentPage
+        );
+    });
+
+    document.querySelectorAll('.dot').forEach((dot, index) => {
+        dot.classList.toggle(
+            'active',
+            index + 1 === currentPage
+        );
+    });
+
+    document.getElementById('pageCount').textContent =
+        String(currentPage).padStart(2, '0') + ' / 07';
+
+    document.getElementById('prevBtn').disabled =
+        currentPage === 1;
+
+    document.getElementById('nextBtn').disabled =
+        currentPage === totalPages;
+}
+
+function goTo(page) {
+    currentPage = Math.max(1, Math.min(totalPages, page));
+
+    updateNavigation();
+
+    document.querySelector('.page.active')
+        .scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function changePage(direction) {
+    goTo(currentPage + direction);
+    }
+
+// Keyboard navigation
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight') changePage(1);
+    if (e.key === 'ArrowLeft') changePage(-1);
+});
+
+// Secret envelope
+let secretOpened = false;
+
+function openSecret() {
+    if (secretOpened) return;
+
+    secretOpened = true;
+
+    document.getElementById('envelope').classList.add('open');
+    document.getElementById('secretMessage').classList.add('show');
+    document.getElementById('secretHint').textContent =
+        'A little message, just for you. ♡';
+}
+
+// Floating particles
+const particleContainer = document.getElementById('particles');
+
+function createParticle() {
+    const particle = document.createElement('div');
+
+    particle.className = 'particle';
+    particle.textContent = ['♡', '✧', '✿', '❀'][
+        Math.floor(Math.random() * 4)
+    ];
+
+    particle.style.left = Math.random() * 100 + 'vw';
+    particle.style.fontSize = (12 + Math.random() * 15) + 'px';
+    particle.style.animationDuration = (6 + Math.random() * 6) + 's';
+
+    particleContainer.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 12000);
+}
+
+setInterval(createParticle, 650);
+
+// Music controls
+const music = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+
+let musicPlaying = false;
+
+async function toggleMusic() {
+    if (musicPlaying) {
+        music.pause();
+        musicPlaying = false;
+        musicBtn.textContent = '♫ Music OFF';
+        return;
+    }
+
+    try {
+        await music.play();
+
+        musicPlaying = true;
+        musicBtn.textContent = '♫ Music ON';
+
+    } catch (error) {
+        console.error('Music error:', error);
+
+        alert(
+            'Musik gagal diputar. Periksa lokasi file dan format audio.'
+        );
+    }
+}
+
+// Swipe navigation for mobile
+let touchStartX = 0;
+
+document.addEventListener('touchstart', function(e) {
+    touchStartX = e.changedTouches[0].screenX;
+}, {passive: true});
+
+document.addEventListener('touchend', function(e) {
+    const difference = e.changedTouches[0].screenX - touchStartX;
+
+    if (Math.abs(difference) > 80) {
+        if (difference < 0) changePage(1);
+        else changePage(-1);
+    }
+}, {passive: true});
+
+updateNavigation();
+</script>
+
+</body>
+</html>    There's something special about today.
+            A little story, a little happiness,
+            and a little surprise made just for you.
+        </p>
+
+        <button class="btn" onclick="goTo(2)">
+            LET'S BEGIN ♡
+        </button>
+
+        <p class="upload-note">Made with love, just for you.</p>
+    </div>
+</section>
+
+<!-- PAGE 2: BIRTHDAY -->
+<section class="page" id="page2">
+    <div class="content">
+        <div class="eyebrow">Today is all about you</div>
+
+        <div class="cake">🎂</div>
+
+        <h1 class="script">Happy Birthday!</h1>
+
+        <h2 class="heading">To Someone Special</h2>
+
+        <div class="divider"></div>
+
+        <p class="description">
+            Selamat ulang tahun untuk seseorang
+            yang kehadirannya membuat dunia
+            terasa sedikit lebih indah.
+            <br><br>
+            Semoga hari ini dipenuhi senyum,
+            kebahagiaan, dan banyak hal baik.
+        </p>
+
+        <div class="ornament">♡ ✧ ♡</div>
+
+        <p class="upload-note">A new chapter begins today.</p>
+    </div>
+</section>
+
+<!-- PAGE 3: MEMORIES -->
+<section class="page" id="page3">
+    <div class="content">
+        <div class="eyebrow">Little moments, lovely memories</div>
+
+        <h1 class="script">Beautiful Memories</h1>
+
+        <p class="description">
+            Some moments deserve to be remembered.
+            Here are a few little spaces for
+            beautiful memories.
+        </p>
+
+        <div class="gallery">
+            <div class="photo">
+                <img src="foto1.png" alt="Sweet moment">
+                <span>Lovely Day</span>
+            </div>
+
+            <div class="photo">
+                <img src="foto3.png" alt="Lovely Day">
+                <span>Sweet moment</span>
+            </div>
+
+            <div class="photo">
+                <img src="foto2.png" alt="Forever">
+                <span>Forever</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PAGE 4: LETTER -->
+<section class="page" id="page4">
+    <div class="content">
+        <div class="eyebrow">Words from the heart</div>
+
+        <h1 class="script">A Letter For You</h1>
+
+        <div class="glass">
+            <div class="letter">
+                <h3>Dear You, ♡</h3>
+
+                <p>
+                    Di hari spesial ini, aku cuma ingin
+                    menyampaikan sesuatu.
+                    <br><br>
+                    Terima kasih sudah menjadi seseorang
+                    yang begitu istimewa dengan caramu sendiri.
+                    Mungkin aku tidak selalu punya kata-kata
+                    yang sempurna, tapi aku berharap kamu
+                    tahu bahwa keberadaanmu sangat berarti.
+                    <br><br>
                     Jangan pernah merasa kurang.
                     Kamu punya cahaya dan keindahan
                     yang tidak perlu dibandingkan dengan siapa pun.
